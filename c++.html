@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete C++ Programming Course | DeviX Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f5f6fa;
+            --gray: #2d3436;
+            --accent: #00cec9;
+            --success: #00b894;
+            --danger: #d63031;
+            --warning: #fdcb6e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--darker);
+            padding: 20px;
+            overflow-y: auto;
+            height: 100vh;
+            position: fixed;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .topics-list {
+            list-style: none;
+        }
+        
+        .topics-list li {
+            margin-bottom: 10px;
+        }
+        
+        .topics-list a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--light);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .topics-list a:hover {
+            background-color: var(--gray);
+            color: var(--accent);
+        }
+        
+        .topics-list a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .topics-list i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+        
+        .topic-content {
+            background-color: var(--darker);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .topic-content h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .topic-content p {
+            margin-bottom: 15px;
+            color: #bdbbbb;
+        }
+        
+        .topic-content ul, .topic-content ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            color: #bdbbbb;
+        }
+        
+        .topic-content li {
+            margin-bottom: 8px;
+        }
+        
+        .code-example {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .code-example pre {
+            white-space: pre-wrap;
+            font-family: 'Fira Code', monospace;
+            line-height: 1.5;
+            color: #f8f8f2;
+        }
+        
+        .note {
+            background-color: rgba(253, 203, 110, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .note h4 {
+            color: var(--warning);
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--darker);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: rgba(165, 155, 254, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .topics-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .topics-list li {
+                margin-bottom: 0;
+            }
+            
+            .topics-list a {
+                padding: 8px 12px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header h2 {
+                margin-bottom: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .topic-content {
+                padding: 15px;
+            }
+        }
+        
+        /* Syntax Highlighting */
+        .keyword {
+            color: #ff79c6;
+        }
+        
+        .comment {
+            color: #6272a4;
+        }
+        
+        .function {
+            color: #50fa7b;
+        }
+        
+        .include {
+            color: #8be9fd;
+        }
+        
+        .string {
+            color: #f1fa8c;
+        }
+        
+        .class {
+            color: #8be9fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>C++ Programming Course</h1>
+                <span>By Ramgopal Prajapati</span>
+                <span>DeviX Solutions</span>
+            </div>
+            
+            <ul class="topics-list">
+                <li><a href="#intro" class="active"><i class="fas fa-play-circle"></i> Introduction</a></li>
+                <li><a href="#basics"><i class="fas fa-code"></i> Basics & Structure</a></li>
+                <li><a href="#oop"><i class="fas fa-cube"></i> OOP Concepts</a></li>
+                <li><a href="#classes"><i class="fas fa-object-group"></i> Classes & Objects</a></li>
+                <li><a href="#constructors"><i class="fas fa-hammer"></i> Constructors & Destructors</a></li>
+                <li><a href="#inheritance"><i class="fas fa-sitemap"></i> Inheritance</a></li>
+                <li><a href="#polymorphism"><i class="fas fa-project-diagram"></i> Polymorphism</a></li>
+                <li><a href="#templates"><i class="fas fa-cubes"></i> Templates</a></li>
+                <li><a href="#stl"><i class="fas fa-box-open"></i> STL</a></li>
+                <li><a href="#exceptions"><i class="fas fa-bug"></i> Exception Handling</a></li>
+                <li><a href="#files"><i class="fas fa-file"></i> File Handling</a></li>
+                <li><a href="#advanced"><i class="fas fa-rocket"></i> Advanced Topics</a></li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h2>Complete C++ Programming Course</h2>
+                <div class="credits">By Ramgopal Prajapati | DeviX Solutions</div>
+            </div>
+            
+            <!-- Introduction Section -->
+            <section id="intro" class="topic-content">
+                <h3>Introduction to C++ Programming</h3>
+                <p>C++ is a general-purpose programming language created by Bjarne Stroustrup as an extension of the C programming language. It has imperative, object-oriented and generic programming features, while also providing facilities for low-level memory manipulation.</p>
+                
+                <p>C++ is one of the most popular programming languages and is used in systems software, application software, device drivers, embedded software, high-performance server and client applications, and entertainment software such as video games.</p>
+                
+                <h4>Key Features of C++:</h4>
+                <ul>
+                    <li>Object-Oriented Programming</li>
+                    <li>Platform Independent</li>
+                    <li>Simple and Portable</li>
+                    <li>Mid-level programming language</li>
+                    <li>Rich Library Support</li>
+                    <li>Memory Management</li>
+                    <li>Fast Performance</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Your first C++ program</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    cout << <span class="string">"Hello, World!"</span> << endl;
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+            </section>
+            
+            <!-- Basics & Structure Section -->
+            <section id="basics" class="topic-content">
+                <h3>Basic Structure of a C++ Program</h3>
+                <p>Every C++ program consists of one or more functions. The main() function is the entry point of every C++ program. C++ programs are typically organized with header files and source files.</p>
+                
+                <h4>Basic Components:</h4>
+                <ol>
+                    <li>Preprocessor directives (#include)</li>
+                    <li>Using directives (namespace)</li>
+                    <li>Function declarations</li>
+                    <li>Variables and data types</li>
+                    <li>Statements & Expressions</li>
+                    <li>Comments</li>
+                </ol>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Basic structure of a C++ program</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>  <span class="comment">// Preprocessor directive</span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std; <span class="comment">// Using directive</span>
+
+<span class="comment">// Global variable declaration</span>
+<span class="keyword">int</span> global_var = 10;
+
+<span class="comment">// Function declaration</span>
+<span class="keyword">void</span> <span class="function">custom_function</span>();
+
+<span class="comment">// Main function - program entry point</span>
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Local variable declaration</span>
+    <span class="keyword">int</span> local_var = 20;
+    
+    <span class="comment">// Statement</span>
+    cout << <span class="string">"Global: "</span> << global_var << <span class="string">", Local: "</span> << local_var << endl;
+    
+    <span class="comment">// Function call</span>
+    <span class="function">custom_function</span>();
+    
+    <span class="keyword">return</span> 0;  <span class="comment">// Return statement</span>
+}
+
+<span class="comment">// Function definition</span>
+<span class="keyword">void</span> <span class="function">custom_function</span>() {
+    cout << <span class="string">"This is a custom function."</span> << endl;
+}</pre>
+                </div>
+            </section>
+            
+            <!-- OOP Concepts Section -->
+            <section id="oop" class="topic-content">
+                <h3>Object-Oriented Programming Concepts</h3>
+                <p>Object-Oriented Programming (OOP) is a programming paradigm that organizes software design around data, or objects, rather than functions and logic. C++ supports several OOP concepts.</p>
+                
+                <h4>Core OOP Concepts:</h4>
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Class</td>
+                        <td>A blueprint for creating objects</td>
+                    </tr>
+                    <tr>
+                        <td>Object</td>
+                        <td>An instance of a class</td>
+                    </tr>
+                    <tr>
+                        <td>Encapsulation</td>
+                        <td>Binding data and functions together</td>
+                    </tr>
+                    <tr>
+                        <td>Inheritance</td>
+                        <td>Creating new classes from existing ones</td>
+                    </tr>
+                    <tr>
+                        <td>Polymorphism</td>
+                        <td>Ability to take more than one form</td>
+                    </tr>
+                    <tr>
+                        <td>Abstraction</td>
+                        <td>Hiding implementation details</td>
+                    </tr>
+                </table>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Basic class example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Class definition</span>
+<span class="class">class</span> <span class="class">Car</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">string</span> brand;
+    <span class="keyword">string</span> model;
+    <span class="keyword">int</span> year;
+    
+<span class="keyword">public</span>:
+    <span class="comment">// Constructor</span>
+    <span class="function">Car</span>(<span class="keyword">string</span> b, <span class="keyword">string</span> m, <span class="keyword">int</span> y) {
+        brand = b;
+        model = m;
+        year = y;
+    }
+    
+    <span class="comment">// Method to display car information</span>
+    <span class="keyword">void</span> <span class="function">displayInfo</span>() {
+        cout << <span class="string">"Brand: "</span> << brand << endl;
+        cout << <span class="string">"Model: "</span> << model << endl;
+        cout << <span class="string">"Year: "</span> << year << endl;
+    }
+    
+    <span class="comment">// Setter method</span>
+    <span class="keyword">void</span> <span class="function">setYear</span>(<span class="keyword">int</span> y) {
+        year = y;
+    }
+    
+    <span class="comment">// Getter method</span>
+    <span class="keyword">int</span> <span class="function">getYear</span>() {
+        <span class="keyword">return</span> year;
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Create an object of Car</span>
+    Car myCar(<span class="string">"Toyota"</span>, <span class="string">"Corolla"</span>, 2020);
+    
+    <span class="comment">// Call method</span>
+    myCar.<span class="function">displayInfo</span>();
+    
+    <span class="comment">// Use setter and getter</span>
+    myCar.<span class="function">setYear</span>(2022);
+    cout << <span class="string">"Updated Year: "</span> << myCar.<span class="function">getYear</span>() << endl;
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>OOP concepts are used to model real-world entities and relationships. For example, in a banking system, you might have classes for Account, Customer, Transaction, etc., with methods that represent actions like deposit(), withdraw(), and transfer().</p>
+                </div>
+            </section>
+            
+            <!-- Classes & Objects Section -->
+            <section id="classes" class="topic-content">
+                <h3>Classes and Objects in C++</h3>
+                <p>A class is a user-defined data type that we can use in our program, and it works as an object constructor. An object is an instance of a class.</p>
+                
+                <h4>Class Components:</h4>
+                <ul>
+                    <li>Access specifiers (public, private, protected)</li>
+                    <li>Data members (attributes)</li>
+                    <li>Member functions (methods)</li>
+                    <li>Constructors and destructors</li>
+                    <li>Static members</li>
+                    <li>Friend functions and classes</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Classes and objects example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="class">class</span> <span class="class">Rectangle</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> length;
+    <span class="keyword">double</span> width;
+    
+<span class="keyword">public</span>:
+    <span class="comment">// Default constructor</span>
+    <span class="function">Rectangle</span>() {
+        length = 1.0;
+        width = 1.0;
+    }
+    
+    <span class="comment">// Parameterized constructor</span>
+    <span class="function">Rectangle</span>(<span class="keyword">double</span> l, <span class="keyword">double</span> w) {
+        length = l;
+        width = w;
+    }
+    
+    <span class="comment">// Copy constructor</span>
+    <span class="function">Rectangle</span>(<span class="keyword">const</span> Rectangle &other) {
+        length = other.length;
+        width = other.width;
+    }
+    
+    <span class="comment">// Member function to calculate area</span>
+    <span class="keyword">double</span> <span class="function">area</span>() {
+        <span class="keyword">return</span> length * width;
+    }
+    
+    <span class="comment">// Member function to calculate perimeter</span>
+    <span class="keyword">double</span> <span class="function">perimeter</span>() {
+        <span class="keyword">return</span> 2 * (length + width);
+    }
+    
+    <span class="comment">// Setter methods</span>
+    <span class="keyword">void</span> <span class="function">setLength</span>(<span class="keyword">double</span> l) {
+        <span class="keyword">if</span> (l > 0) length = l;
+    }
+    
+    <span class="keyword">void</span> <span class="function">setWidth</span>(<span class="keyword">double</span> w) {
+        <span class="keyword">if</span> (w > 0) width = w;
+    }
+    
+    <span class="comment">// Getter methods</span>
+    <span class="keyword">double</span> <span class="function">getLength</span>() {
+        <span class="keyword">return</span> length;
+    }
+    
+    <span class="keyword">double</span> <span class="function">getWidth</span>() {
+        <span class="keyword">return</span> width;
+    }
+    
+    <span class="comment">// Static member function</span>
+    <span class="keyword">static</span> <span class="keyword">void</span> <span class="function">displayInfo</span>() {
+        cout << <span class="string">"This is a Rectangle class"</span> << endl;
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Create objects using different constructors</span>
+    Rectangle rect1; <span class="comment">// Default constructor</span>
+    Rectangle rect2(5.0, 3.0); <span class="comment">// Parameterized constructor</span>
+    Rectangle rect3 = rect2; <span class="comment">// Copy constructor</span>
+    
+    <span class="comment">// Calculate and display area</span>
+    cout << <span class="string">"Area of rect1: "</span> << rect1.<span class="function">area</span>() << endl;
+    cout << <span class="string">"Area of rect2: "</span> << rect2.<span class="function">area</span>() << endl;
+    cout << <span class="string">"Area of rect3: "</span> << rect3.<span class="function">area</span>() << endl;
+    
+    <span class="comment">// Use setter methods</span>
+    rect1.<span class="function">setLength</span>(4.0);
+    rect1.<span class="function">setWidth</span>(2.5);
+    
+    cout << <span class="string">"Updated area of rect1: "</span> << rect1.<span class="function">area</span>() << endl;
+    
+    <span class="comment">// Call static member function</span>
+    Rectangle::<span class="function">displayInfo</span>();
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Classes and objects are used to model real-world entities. For example, in a university system, you might have classes for Student, Professor, Course, etc., each with their own attributes and methods that define their behavior.</p>
+                </div>
+            </section>
+            
+            <!-- Constructors & Destructors Section -->
+            <section id="constructors" class="topic-content">
+                <h3>Constructors and Destructors</h3>
+                <p>Constructors and destructors are special member functions of a class that are executed automatically when an object of the class is created or destroyed.</p>
+                
+                <h4>Types of Constructors:</h4>
+                <ul>
+                    <li>Default Constructor</li>
+                    <li>Parameterized Constructor</li>
+                    <li>Copy Constructor</li>
+                    <li>Move Constructor (C++11)</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Constructors and destructors example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="class">class</span> <span class="class">Student</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">string</span> name;
+    <span class="keyword">int</span> age;
+    <span class="keyword">int</span> *grades;
+    <span class="keyword">int</span> numGrades;
+    
+<span class="keyword">public</span>:
+    <span class="comment">// Default constructor</span>
+    <span class="function">Student</span>() {
+        name = <span class="string">"Unknown"</span>;
+        age = 0;
+        grades = nullptr;
+        numGrades = 0;
+        cout << <span class="string">"Default constructor called"</span> << endl;
+    }
+    
+    <span class="comment">// Parameterized constructor</span>
+    <span class="function">Student</span>(<span class="keyword">string</span> n, <span class="keyword">int</span> a) {
+        name = n;
+        age = a;
+        grades = nullptr;
+        numGrades = 0;
+        cout << <span class="string">"Parameterized constructor called"</span> << endl;
+    }
+    
+    <span class="comment">// Copy constructor</span>
+    <span class="function">Student</span>(<span class="keyword">const</span> Student &other) {
+        name = other.name;
+        age = other.age;
+        numGrades = other.numGrades;
+        
+        <span class="comment">// Deep copy for dynamically allocated memory</span>
+        <span class="keyword">if</span> (numGrades > 0) {
+            grades = <span class="keyword">new</span> <span class="keyword">int</span>[numGrades];
+            <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < numGrades; i++) {
+                grades[i] = other.grades[i];
+            }
+        } <span class="keyword">else</span> {
+            grades = nullptr;
+        }
+        
+        cout << <span class="string">"Copy constructor called"</span> << endl;
+    }
+    
+    <span class="comment">// Destructor</span>
+    ~<span class="function">Student</span>() {
+        <span class="keyword">delete</span>[] grades;
+        cout << <span class="string">"Destructor called for "</span> << name << endl;
+    }
+    
+    <span class="comment">// Method to add grades</span>
+    <span class="keyword">void</span> <span class="function">addGrade</span>(<span class="keyword">int</span> grade) {
+        <span class="keyword">int</span> *temp = <span class="keyword">new</span> <span class="keyword">int</span>[numGrades + 1];
+        
+        <span class="comment">// Copy existing grades</span>
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < numGrades; i++) {
+            temp[i] = grades[i];
+        }
+        
+        <span class="comment">// Add new grade</span>
+        temp[numGrades] = grade;
+        numGrades++;
+        
+        <span class="comment">// Delete old array and point to new one</span>
+        <span class="keyword">delete</span>[] grades;
+        grades = temp;
+    }
+    
+    <span class="comment">// Method to display student information</span>
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        cout << <span class="string">"Name: "</span> << name << endl;
+        cout << <span class="string">"Age: "</span> << age << endl;
+        cout << <span class="string">"Grades: "</span>;
+        
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < numGrades; i++) {
+            cout << grades[i] << <span class="string">" "</span>;
+        }
+        cout << endl;
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Create objects using different constructors</span>
+    Student student1; <span class="comment">// Default constructor</span>
+    Student student2(<span class="string">"Alice"</span>, 20); <span class="comment">// Parameterized constructor</span>
+    
+    <span class="comment">// Add grades to student2</span>
+    student2.<span class="function">addGrade</span>(85);
+    student2.<span class="function">addGrade</span>(90);
+    student2.<span class="function">addGrade</span>(78);
+    
+    <span class="comment">// Use copy constructor</span>
+    Student student3 = student2;
+    
+    <span class="comment">// Display student information</span>
+    cout << <span class="string">"\nStudent 2:"</span> << endl;
+    student2.<span class="function">display</span>();
+    
+    cout << <span class="string">"\nStudent 3 (copy of student2):"</span> << endl;
+    student3.<span class="function">display</span>();
+    
+    cout << <span class="string">"\nEnd of main function - destructors will be called automatically"</span> << endl;
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Constructors are used to initialize objects with valid states, while destructors are crucial for resource management. For example, in a database application, a constructor might establish a connection to the database, while the destructor would close that connection and free up resources.</p>
+                </div>
+            </section>
+            
+            <!-- Inheritance Section -->
+            <section id="inheritance" class="topic-content">
+                <h3>Inheritance in C++</h3>
+                <p>Inheritance is a feature of Object-Oriented Programming that allows a class to inherit properties and characteristics from another class. The class that inherits is called the derived class, and the class being inherited from is called the base class.</p>
+                
+                <h4>Types of Inheritance:</h4>
+                <ul>
+                    <li>Single Inheritance</li>
+                    <li>Multiple Inheritance</li>
+                    <li>Multilevel Inheritance</li>
+                    <li>Hierarchical Inheritance</li>
+                    <li>Hybrid Inheritance</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Inheritance example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Base class</span>
+<span class="class">class</span> <span class="class">Vehicle</span> {
+<span class="keyword">protected</span>:
+    <span class="keyword">string</span> brand;
+    <span class="keyword">string</span> model;
+    <span class="keyword">int</span> year;
+    
+<span class="keyword">public</span>:
+    <span class="function">Vehicle</span>(<span class="keyword">string</span> b, <span class="keyword">string</span> m, <span class="keyword">int</span> y) : <span class="function">brand</span>(b), <span class="function">model</span>(m), <span class="function">year</span>(y) {}
+    
+    <span class="keyword">void</span> <span class="function">displayInfo</span>() {
+        cout << <span class="string">"Brand: "</span> << brand << endl;
+        cout << <span class="string">"Model: "</span> << model << endl;
+        cout << <span class="string">"Year: "</span> << year << endl;
+    }
+};
+
+<span class="comment">// Derived class - Single inheritance</span>
+<span class="class">class</span> <span class="class">Car</span> : <span class="keyword">public</span> Vehicle {
+<span class="keyword">private</span>:
+    <span class="keyword">int</span> doors;
+    <span class="keyword">string</span> fuelType;
+    
+<span class="keyword">public</span>:
+    <span class="function">Car</span>(<span class="keyword">string</span> b, <span class="keyword">string</span> m, <span class="keyword">int</span> y, <span class="keyword">int</span> d, <span class="keyword">string</span> f) 
+        : <span class="function">Vehicle</span>(b, m, y), <span class="function">doors</span>(d), <span class="function">fuelType</span>(f) {}
+    
+    <span class="keyword">void</span> <span class="function">displayCarInfo</span>() {
+        <span class="function">displayInfo</span>(); <span class="comment">// Call base class method</span>
+        cout << <span class="string">"Doors: "</span> << doors << endl;
+        cout << <span class="string">"Fuel Type: "</span> << fuelType << endl;
+    }
+};
+
+<span class="comment">// Another derived class - Multilevel inheritance</span>
+<span class="class">class</span> <span class="class">SportsCar</span> : <span class="keyword">public</span> Car {
+<span class="keyword">private</span>:
+    <span class="keyword">int</span> topSpeed;
+    <span class="keyword">bool</span> convertible;
+    
+<span class="keyword">public</span>:
+    <span class="function">SportsCar</span>(<span class="keyword">string</span> b, <span class="keyword">string</span> m, <span class="keyword">int</span> y, <span class="keyword">int</span> d, <span class="keyword">string</span> f, <span class="keyword">int</span> ts, <span class="keyword">bool</span> conv) 
+        : <span class="function">Car</span>(b, m, y, d, f), <span class="function">topSpeed</span>(ts), <span class="function">convertible</span>(conv) {}
+    
+    <span class="keyword">void</span> <span class="function">displaySportsCarInfo</span>() {
+        <span class="function">displayCarInfo</span>(); <span class="comment">// Call base class method</span>
+        cout << <span class="string">"Top Speed: "</span> << topSpeed << <span class="string">" mph"</span> << endl;
+        cout << <span class="string">"Convertible: "</span> << (convertible ? <span class="string">"Yes"</span> : <span class="string">"No"</span>) << endl;
+    }
+};
+
+<span class="comment">// Another base class for multiple inheritance</span>
+<span class="class">class</span> <span class="class">Electric</span> {
+<span class="keyword">protected</span>:
+    <span class="keyword">int</span> batteryCapacity;
+    <span class="keyword">int</span> range;
+    
+<span class="keyword">public</span>:
+    <span class="function">Electric</span>(<span class="keyword">int</span> bc, <span class="keyword">int</span> r) : <span class="function">batteryCapacity</span>(bc), <span class="function">range</span>(r) {}
+    
+    <span class="keyword">void</span> <span class="function">displayElectricInfo</span>() {
+        cout << <span class="string">"Battery Capacity: "</span> << batteryCapacity << <span class="string">" kWh"</span> << endl;
+        cout << <span class="string">"Range: "</span> << range << <span class="string">" miles"</span> << endl;
+    }
+};
+
+<span class="comment">// Multiple inheritance</span>
+<span class="class">class</span> <span class="class">ElectricCar</span> : <span class="keyword">public</span> Car, <span class="keyword">public</span> Electric {
+<span class="keyword">public</span>:
+    <span class="function">ElectricCar</span>(<span class="keyword">string</span> b, <span class="keyword">string</span> m, <span class="keyword">int</span> y, <span class="keyword">int</span> d, <span class="keyword">string</span> f, <span class="keyword">int</span> bc, <span class="keyword">int</span> r) 
+        : <span class="function">Car</span>(b, m, y, d, f), <span class="function">Electric</span>(bc, r) {}
+    
+    <span class="keyword">void</span> <span class="function">displayElectricCarInfo</span>() {
+        <span class="function">displayCarInfo</span>();
+        <span class="function">displayElectricInfo</span>();
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Single inheritance example</span>
+    cout << <span class="string">"=== Car (Single Inheritance) ==="</span> << endl;
+    Car myCar(<span class="string">"Toyota"</span>, <span class="string">"Camry"</span>, 2020, 4, <span class="string">"Gasoline"</span>);
+    myCar.<span class="function">displayCarInfo</span>();
+    
+    cout << <span class="string">"\n=== Sports Car (Multilevel Inheritance) ==="</span> << endl;
+    SportsCar sportsCar(<span class="string">"Porsche"</span>, <span class="string">"911"</span>, 2021, 2, <span class="string">"Gasoline"</span>, 190, true);
+    sportsCar.<span class="function">displaySportsCarInfo</span>();
+    
+    cout << <span class="string">"\n=== Electric Car (Multiple Inheritance) ==="</span> << endl;
+    ElectricCar electricCar(<span class="string">"Tesla"</span>, <span class="string">"Model 3"</span>, 2022, 4, <span class="string">"Electric"</span>, 75, 315);
+    electricCar.<span class="function">displayElectricCarInfo</span>();
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Inheritance is used to create hierarchical relationships between classes. For example, in a graphics application, you might have a base Shape class with derived classes like Circle, Rectangle, and Triangle, each inheriting common properties but implementing their own specific behaviors.</p>
+                </div>
+            </section>
+            
+            <!-- Polymorphism Section -->
+            <section id="polymorphism" class="topic-content">
+                <h3>Polymorphism in C++</h3>
+                <p>Polymorphism means "many forms". In C++, polymorphism allows us to perform a single action in different ways. There are two types of polymorphism: compile-time (function overloading, operator overloading) and runtime (virtual functions).</p>
+                
+                <h4>Types of Polymorphism:</h4>
+                <ul>
+                    <li>Compile-time Polymorphism
+                        <ul>
+                            <li>Function Overloading</li>
+                            <li>Operator Overloading</li>
+                        </ul>
+                    </li>
+                    <li>Runtime Polymorphism
+                        <ul>
+                            <li>Virtual Functions</li>
+                            <li>Function Overriding</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Polymorphism example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Base class with virtual function</span>
+<span class="class">class</span> <span class="class">Shape</span> {
+<span class="keyword">protected</span>:
+    <span class="keyword">string</span> name;
+    
+<span class="keyword">public</span>:
+    <span class="function">Shape</span>(<span class="keyword">string</span> n) : <span class="function">name</span>(n) {}
+    
+    <span class="comment">// Virtual function for runtime polymorphism</span>
+    <span class="keyword">virtual</span> <span class="keyword">void</span> <span class="function">draw</span>() {
+        cout << <span class="string">"Drawing a "</span> << name << endl;
+    }
+    
+    <span class="comment">// Pure virtual function (makes Shape an abstract class)</span>
+    <span class="keyword">virtual</span> <span class="keyword">double</span> <span class="function">area</span>() = 0;
+    
+    <span class="comment">// Virtual destructor</span>
+    <span class="keyword">virtual</span> ~<span class="function">Shape</span>() {
+        cout << <span class="string">"Shape destructor: "</span> << name << endl;
+    }
+};
+
+<span class="comment">// Derived class</span>
+<span class="class">class</span> <span class="class">Circle</span> : <span class="keyword">public</span> Shape {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> radius;
+    
+<span class="keyword">public</span>:
+    <span class="function">Circle</span>(<span class="keyword">string</span> n, <span class="keyword">double</span> r) : <span class="function">Shape</span>(n), <span class="function">radius</span>(r) {}
+    
+    <span class="comment">// Override draw function</span>
+    <span class="keyword">void</span> <span class="function">draw</span>() <span class="keyword">override</span> {
+        cout << <span class="string">"Drawing a circle with radius "</span> << radius << endl;
+    }
+    
+    <span class="comment">// Implement area function</span>
+    <span class="keyword">double</span> <span class="function">area</span>() <span class="keyword">override</span> {
+        <span class="keyword">return</span> 3.14159 * radius * radius;
+    }
+};
+
+<span class="comment">// Another derived class</span>
+<span class="class">class</span> <span class="class">Rectangle</span> : <span class="keyword">public</span> Shape {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> width;
+    <span class="keyword">double</span> height;
+    
+<span class="keyword">public</span>:
+    <span class="function">Rectangle</span>(<span class="keyword">string</span> n, <span class="keyword">double</span> w, <span class="keyword">double</span> h) : <span class="function">Shape</span>(n), <span class="function">width</span>(w), <span class="function">height</span>(h) {}
+    
+    <span class="comment">// Override draw function</span>
+    <span class="keyword">void</span> <span class="function">draw</span>() <span class="keyword">override</span> {
+        cout << <span class="string">"Drawing a rectangle with width "</span> << width << <span class="string">" and height "</span> << height << endl;
+    }
+    
+    <span class="comment">// Implement area function</span>
+    <span class="keyword">double</span> <span class="function">area</span>() <span class="keyword">override</span> {
+        <span class="keyword">return</span> width * height;
+    }
+};
+
+<span class="comment">// Function overloading (compile-time polymorphism)</span>
+<span class="keyword">void</span> <span class="function">print</span>(<span class="keyword">int</span> i) {
+    cout << <span class="string">"Printing integer: "</span> << i << endl;
+}
+
+<span class="keyword">void</span> <span class="function">print</span>(<span class="keyword">double</span> d) {
+    cout << <span class="string">"Printing double: "</span> << d << endl;
+}
+
+<span class="keyword">void</span> <span class="function">print</span>(<span class="keyword">const</span> <span class="keyword">string</span>& s) {
+    cout << <span class="string">"Printing string: "</span> << s << endl;
+}
+
+<span class="comment">// Operator overloading</span>
+<span class="class">class</span> <span class="class">Vector</span> {
+<span class="keyword">public</span>:
+    <span class="keyword">double</span> x, y;
+    
+    <span class="function">Vector</span>(<span class="keyword">double</span> x = 0, <span class="keyword">double</span> y = 0) : <span class="function">x</span>(x), <span class="function">y</span>(y) {}
+    
+    <span class="comment">// Overload + operator</span>
+    Vector <span class="keyword">operator</span>+(<span class="keyword">const</span> Vector& other) {
+        <span class="keyword">return</span> <span class="function">Vector</span>(x + other.x, y + other.y);
+    }
+    
+    <span class="comment">// Overload - operator</span>
+    Vector <span class="keyword">operator</span>-(<span class="keyword">const</span> Vector& other) {
+        <span class="keyword">return</span> <span class="function">Vector</span>(x - other.x, y - other.y);
+    }
+    
+    <span class="comment">// Overload << operator for output</span>
+    <span class="keyword">friend</span> ostream& <span class="keyword">operator</span><<(ostream& os, <span class="keyword">const</span> Vector& v) {
+        os << <span class="string">"("</span> << v.x << <span class="string">", "</span> << v.y << <span class="string">")"</span>;
+        <span class="keyword">return</span> os;
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Runtime polymorphism with virtual functions</span>
+    cout << <span class="string">"=== Runtime Polymorphism ==="</span> << endl;
+    
+    Shape* shapes[2];
+    shapes[0] = <span class="keyword">new</span> <span class="function">Circle</span>(<span class="string">"Circle"</span>, 5.0);
+    shapes[1] = <span class="keyword">new</span> <span class="function">Rectangle</span>(<span class="string">"Rectangle"</span>, 4.0, 6.0);
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < 2; i++) {
+        shapes[i]-><span class="function">draw</span>(); <span class="comment">// Calls the appropriate derived class function</span>
+        cout << <span class="string">"Area: "</span> << shapes[i]-><span class="function">area</span>() << endl;
+        <span class="keyword">delete</span> shapes[i];
+    }
+    
+    <span class="comment">// Compile-time polymorphism: function overloading</span>
+    cout << <span class="string">"\n=== Function Overloading ==="</span> << endl;
+    <span class="function">print</span>(10);
+    <span class="function">print</span>(3.14);
+    <span class="function">print</span>(<span class="string">"Hello, World!"</span>);
+    
+    <span class="comment">// Compile-time polymorphism: operator overloading</span>
+    cout << <span class="string">"\n=== Operator Overloading ==="</span> << endl;
+    Vector v1(1.0, 2.0);
+    Vector v2(3.0, 4.0);
+    
+    Vector v3 = v1 + v2;
+    Vector v4 = v2 - v1;
+    
+    cout << <span class="string">"v1: "</span> << v1 << endl;
+    cout << <span class="string">"v2: "</span> << v2 << endl;
+    cout << <span class="string">"v1 + v2: "</span> << v3 << endl;
+    cout << <span class="string">"v2 - v1: "</span> << v4 << endl;
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Polymorphism is used extensively in GUI frameworks, game development, and any system that needs to handle different types of objects through a common interface. For example, in a drawing application, all shapes can be drawn, moved, or resized through a common interface, even though each shape implements these operations differently.</p>
+                </div>
+            </section>
+            
+            <!-- Templates Section -->
+            <section id="templates" class="topic-content">
+                <h3>Templates in C++</h3>
+                <p>Templates are a powerful feature in C++ that allows you to write generic programs. They are the foundation of generic programming, which involves writing code in a way that is independent of any particular type.</p>
+                
+                <h4>Types of Templates:</h4>
+                <ul>
+                    <li>Function Templates</li>
+                    <li>Class Templates</li>
+                    <li>Template Specialization</li>
+                    <li>Variable Templates (C++14)</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Templates example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="include">#include</span> <span class="string">&lt;vector></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Function template</span>
+<span class="keyword">template</span> <<span class="keyword">typename</span> T>
+T <span class="function">max</span>(T a, T b) {
+    <span class="keyword">return</span> (a > b) ? a : b;
+}
+
+<span class="comment">// Function template with multiple parameters</span>
+<span class="keyword">template</span> <<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2>
+<span class="keyword">void</span> <span class="function">printPair</span>(T1 first, T2 second) {
+    cout << <span class="string">"First: "</span> << first << <span class="string">", Second: "</span> << second << endl;
+}
+
+<span class="comment">// Class template</span>
+<span class="keyword">template</span> <<span class="keyword">typename</span> T>
+<span class="class">class</span> <span class="class">Box</span> {
+<span class="keyword">private</span>:
+    T content;
+    
+<span class="keyword">public</span>:
+    <span class="function">Box</span>(T value) : <span class="function">content</span>(value) {}
+    
+    T <span class="function">getContent</span>() {
+        <span class="keyword">return</span> content;
+    }
+    
+    <span class="keyword">void</span> <span class="function">setContent</span>(T value) {
+        content = value;
+    }
+    
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        cout << <span class="string">"Box contains: "</span> << content << endl;
+    }
+};
+
+<span class="comment">// Template specialization for const char*</span>
+<span class="keyword">template</span><>
+<span class="class">class</span> <span class="class">Box</span><<span class="keyword">const</span> <span class="keyword">char</span>*> {
+<span class="keyword">private</span>:
+    <span class="keyword">const</span> <span class="keyword">char</span>* content;
+    
+<span class="keyword">public</span>:
+    <span class="function">Box</span>(<span class="keyword">const</span> <span class="keyword">char</span>* value) : <span class="function">content</span>(value) {}
+    
+    <span class="keyword">const</span> <span class="keyword">char</span>* <span class="function">getContent</span>() {
+        <span class="keyword">return</span> content;
+    }
+    
+    <span class="keyword">void</span> <span class="function">setContent</span>(<span class="keyword">const</span> <span class="keyword">char</span>* value) {
+        content = value;
+    }
+    
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        cout << <span class="string">"Box contains string: \""</span> << content << <span class="string">"\""</span> << endl;
+    }
+};
+
+<span class="comment">// Class template with non-type parameters</span>
+<span class="keyword">template</span> <<span class="keyword">typename</span> T, <span class="keyword">int</span> size>
+<span class="class">class</span> <span class="class">Array</span> {
+<span class="keyword">private</span>:
+    T arr[size];
+    
+<span class="keyword">public</span>:
+    <span class="keyword">void</span> <span class="function">set</span>(<span class="keyword">int</span> index, T value) {
+        <span class="keyword">if</span> (index >= 0 && index < size) {
+            arr[index] = value;
+        }
+    }
+    
+    T <span class="function">get</span>(<span class="keyword">int</span> index) {
+        <span class="keyword">if</span> (index >= 0 && index < size) {
+            <span class="keyword">return</span> arr[index];
+        }
+        <span class="keyword">return</span> T(); <span class="comment">// Return default value</span>
+    }
+    
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        cout << <span class="string">"Array: ["</span>;
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < size; i++) {
+            cout << arr[i];
+            <span class="keyword">if</span> (i < size - 1) cout << <span class="string">", "</span>;
+        }
+        cout << <span class="string">"]"</span> << endl;
+    }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Function template examples</span>
+    cout << <span class="string">"=== Function Templates ==="</span> << endl;
+    cout << <span class="string">"max(5, 10) = "</span> << <span class="function">max</span>(5, 10) << endl;
+    cout << <span class="string">"max(3.14, 2.71) = "</span> << <span class="function">max</span>(3.14, 2.71) << endl;
+    cout << <span class="string">"max('a', 'z') = "</span> << <span class="function">max</span>('a', 'z') << endl;
+    
+    <span class="function">printPair</span>(10, <span class="string">"Hello"</span>);
+    <span class="function">printPair</span>(3.14, true);
+    
+    <span class="comment">// Class template examples</span>
+    cout << <span class="string">"\n=== Class Templates ==="</span> << endl;
+    Box<<span class="keyword">int</span>> intBox(42);
+    intBox.<span class="function">display</span>();
+    
+    Box<<span class="keyword">string</span>> stringBox(<span class="string">"Template Example"</span>);
+    stringBox.<span class="function">display</span>();
+    
+    <span class="comment">// Template specialization example</span>
+    Box<<span class="keyword">const</span> <span class="keyword">char</span>*> charBox(<span class="string">"Specialized Template"</span>);
+    charBox.<span class="function">display</span>();
+    
+    <span class="comment">// Non-type template parameter example</span>
+    cout << <span class="string">"\n=== Non-type Template Parameters ==="</span> << endl;
+    Array<<span class="keyword">int</span>, 5> intArray;
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < 5; i++) {
+        intArray.<span class="function">set</span>(i, i * 10);
+    }
+    
+    intArray.<span class="function">display</span>();
+    
+    Array<<span class="keyword">string</span>, 3> stringArray;
+    stringArray.<span class="function">set</span>(0, <span class="string">"Hello"</span>);
+    stringArray.<span class="function">set</span>(1, <span class="string">"World"</span>);
+    stringArray.<span class="function">set</span>(2, <span class="string">"!"</span>);
+    
+    stringArray.<span class="function">display</span>();
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Templates are used extensively in the Standard Template Library (STL) to create generic containers and algorithms. They're also used in mathematical libraries for operations on different numeric types, and in any code that needs to work with multiple data types without duplication.</p>
+                </div>
+            </section>
+            
+            <!-- STL Section -->
+            <section id="stl" class="topic-content">
+                <h3>Standard Template Library (STL)</h3>
+                <p>The Standard Template Library (STL) is a powerful set of C++ template classes to provide general-purpose classes and functions with templates that implement many popular and commonly used algorithms and data structures.</p>
+                
+                <h4>Main Components of STL:</h4>
+                <ul>
+                    <li>Containers - store data (vector, list, map, set, etc.)</li>
+                    <li>Algorithms - perform operations on data (sort, search, etc.)</li>
+                    <li>Iterators - access elements in containers</li>
+                    <li>Function Objects (Functors)</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// STL example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;vector></span>
+<span class="include">#include</span> <span class="string">&lt;list></span>
+<span class="include">#include</span> <span class="string">&lt;map></span>
+<span class="include">#include</span> <span class="string">&lt;set></span>
+<span class="include">#include</span> <span class="string">&lt;algorithm></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Vector example</span>
+    cout << <span class="string">"=== Vector ==="</span> << endl;
+    vector<<span class="keyword">int</span>> numbers = {5, 2, 8, 1, 9};
+    
+    cout << <span class="string">"Original vector: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> num : numbers) {
+        cout << num << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// Sort the vector</span>
+    <span class="function">sort</span>(numbers.<span class="function">begin</span>(), numbers.<span class="function">end</span>());
+    
+    cout << <span class="string">"Sorted vector: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> num : numbers) {
+        cout << num << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// List example</span>
+    cout << <span class="string">"\n=== List ==="</span> << endl;
+    list<<span class="keyword">string</span>> names = {<span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span>};
+    
+    <span class="comment">// Add elements to list</span>
+    names.<span class="function">push_front</span>(<span class="string">"Zoe"</span>);
+    names.<span class="function">push_back</span>(<span class="string">"David"</span>);
+    
+    cout << <span class="string">"List contents: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">const</span> <span class="keyword">string</span>& name : names) {
+        cout << name << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// Map example</span>
+    cout << <span class="string">"\n=== Map ==="</span> << endl;
+    map<<span class="keyword">string</span>, <span class="keyword">int</span>> ageMap;
+    
+    <span class="comment">// Insert key-value pairs</span>
+    ageMap[<span class="string">"Alice"</span>] = 25;
+    ageMap[<span class="string">"Bob"</span>] = 30;
+    ageMap[<span class="string">"Charlie"</span>] = 35;
+    
+    cout << <span class="string">"Map contents:"</span> << endl;
+    <span class="keyword">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>& pair : ageMap) {
+        cout << pair.first << <span class="string">": "</span> << pair.second << endl;
+    }
+    
+    <span class="comment">// Set example</span>
+    cout << <span class="string">"\n=== Set ==="</span> << endl;
+    set<<span class="keyword">int</span>> uniqueNumbers = {5, 2, 8, 2, 5, 9, 1};
+    
+    cout << <span class="string">"Set contents (unique, sorted): "</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> num : uniqueNumbers) {
+        cout << num << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// Algorithm examples</span>
+    cout << <span class="string">"\n=== Algorithms ==="</span> << endl;
+    vector<<span class="keyword">int</span>> values = {5, 2, 8, 1, 9, 3, 6, 4, 7};
+    
+    <span class="comment">// Find an element</span>
+    <span class="keyword">auto</span> it = <span class="function">find</span>(values.<span class="function">begin</span>(), values.<span class="function">end</span>(), 6);
+    <span class="keyword">if</span> (it != values.<span class="function">end</span>()) {
+        cout << <span class="string">"Found 6 at position: "</span> << distance(values.<span class="function">begin</span>(), it) << endl;
+    }
+    
+    <span class="comment">// Count elements greater than 5</span>
+    <span class="keyword">int</span> count = <span class="function">count_if</span>(values.<span class="function">begin</span>(), values.<span class="function">end</span>(), [](<span class="keyword">int</span> x) { <span class="keyword">return</span> x > 5; });
+    cout << <span class="string">"Count of numbers greater than 5: "</span> << count << endl;
+    
+    <span class="comment">// Transform elements (square each element)</span>
+    vector<<span class="keyword">int</span>> squaredValues;
+    squaredValues.<span class="function">resize</span>(values.<span class="function">size</span>());
+    <span class="function">transform</span>(values.<span class="function">begin</span>(), values.<span class="function">end</span>(), squaredValues.<span class="function">begin</span>(), [](<span class="keyword">int</span> x) { <span class="keyword">return</span> x * x; });
+    
+    cout << <span class="string">"Squared values: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> num : squaredValues) {
+        cout << num << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>The STL is used in virtually all C++ programs for efficient data storage and manipulation. For example, vectors are used for dynamic arrays, maps for key-value storage (like dictionaries), and algorithms for sorting and searching operations. Game developers use STL containers to manage game objects, and financial applications use them for data analysis.</p>
+                </div>
+            </section>
+            
+            <!-- Exception Handling Section -->
+            <section id="exceptions" class="topic-content">
+                <h3>Exception Handling in C++</h3>
+                <p>Exception handling in C++ is a process to handle runtime errors. It allows us to maintain the normal flow of the application even after runtime errors.</p>
+                
+                <h4>Exception Handling Keywords:</h4>
+                <ul>
+                    <li>try - represents a block of code that can throw an exception</li>
+                    <li>catch - represents a block of code that handles the exception</li>
+                    <li>throw - used to throw an exception</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Exception handling example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;stdexcept></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Custom exception class</span>
+<span class="class">class</span> <span class="class">MyException</span> : <span class="keyword">public</span> exception {
+<span class="keyword">private</span>:
+    <span class="keyword">string</span> message;
+    
+<span class="keyword">public</span>:
+    <span class="function">MyException</span>(<span class="keyword">const</span> <span class="keyword">string</span>& msg) : <span class="function">message</span>(msg) {}
+    
+    <span class="keyword">const</span> <span class="keyword">char</span>* <span class="function">what</span>() <span class="keyword">const</span> <span class="keyword">noexcept</span> <span class="keyword">override</span> {
+        <span class="keyword">return</span> message.<span class="function">c_str</span>();
+    }
+};
+
+<span class="comment">// Function that might throw an exception</span>
+<span class="keyword">double</span> <span class="function">divide</span>(<span class="keyword">double</span> numerator, <span class="keyword">double</span> denominator) {
+    <span class="keyword">if</span> (denominator == 0) {
+        <span class="keyword">throw</span> <span class="function">runtime_error</span>(<span class="string">"Division by zero!"</span>);
+    }
+    <span class="keyword">return</span> numerator / denominator;
+}
+
+<span class="comment">// Function that throws a custom exception</span>
+<span class="keyword">void</span> <span class="function">processValue</span>(<span class="keyword">int</span> value) {
+    <span class="keyword">if</span> (value < 0) {
+        <span class="keyword">throw</span> <span class="function">MyException</span>(<span class="string">"Negative value not allowed!"</span>);
+    }
+    <span class="keyword">if</span> (value > 100) {
+        <span class="keyword">throw</span> <span class="function">out_of_range</span>(<span class="string">"Value is out of range!"</span>);
+    }
+    cout << <span class="string">"Processing value: "</span> << value << endl;
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Basic exception handling</span>
+    cout << <span class="string">"=== Basic Exception Handling ==="</span> << endl;
+    
+    <span class="keyword">try</span> {
+        <span class="keyword">double</span> result = <span class="function">divide</span>(10, 2);
+        cout << <span class="string">"10 / 2 = "</span> << result << endl;
+        
+        result = <span class="function">divide</span>(5, 0); <span class="comment">// This will throw an exception</span>
+        cout << <span class="string">"5 / 0 = "</span> << result << endl;
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> exception& e) {
+        cerr << <span class="string">"Exception caught: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    
+    <span class="comment">// Multiple catch blocks</span>
+    cout << <span class="string">"\n=== Multiple Catch Blocks ==="</span> << endl;
+    
+    <span class="keyword">try</span> {
+        <span class="function">processValue</span>(50);
+        <span class="function">processValue</span>(-5); <span class="comment">// This will throw a custom exception</span>
+        <span class="function">processValue</span>(150); <span class="comment">// This will throw an out_of_range exception</span>
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> MyException& e) {
+        cerr << <span class="string">"Custom exception caught: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> out_of_range& e) {
+        cerr << <span class="string">"Out of range exception caught: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> exception& e) {
+        cerr << <span class="string">"Standard exception caught: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    <span class="keyword">catch</span> (...) {
+        cerr << <span class="string">"Unknown exception caught"</span> << endl;
+    }
+    
+    <span class="comment">// Exception safety and RAII (Resource Acquisition Is Initialization)</span>
+    cout << <span class="string">"\n=== RAII and Exception Safety ==="</span> << endl;
+    
+    <span class="class">class</span> <span class="class">FileHandler</span> {
+    <span class="keyword">private</span>:
+        <span class="keyword">string</span> filename;
+        
+    <span class="keyword">public</span>:
+        <span class="function">FileHandler</span>(<span class="keyword">const</span> <span class="keyword">string</span>& name) : <span class="function">filename</span>(name) {
+            cout << <span class="string">"Opening file: "</span> << filename << endl;
+            <span class="comment">// Simulate something that might fail</span>
+            <span class="keyword">if</span> (filename == <span class="string">"invalid.txt"</span>) {
+                <span class="keyword">throw</span> <span class="function">runtime_error</span>(<span class="string">"Failed to open file!"</span>);
+            }
+        }
+        
+        ~<span class="function">FileHandler</span>() {
+            cout << <span class="string">"Closing file: "</span> << filename << endl;
+        }
+        
+        <span class="keyword">void</span> <span class="function">process</span>() {
+            cout << <span class="string">"Processing file: "</span> << filename << endl;
+        }
+    };
+    
+    <span class="keyword">try</span> {
+        FileHandler file1(<span class="string">"data.txt"</span>);
+        file1.<span class="function">process</span>();
+        
+        FileHandler file2(<span class="string">"invalid.txt"</span>); <span class="comment">// This will throw an exception</span>
+        file2.<span class="function">process</span>();
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> exception& e) {
+        cerr << <span class="string">"File error: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    
+    <span class="comment">// Nested try-catch blocks</span>
+    cout << <span class="string">"\n=== Nested Try-Catch Blocks ==="</span> << endl;
+    
+    <span class="keyword">try</span> {
+        <span class="keyword">try</span> {
+            <span class="function">processValue</span>(-10);
+        }
+        <span class="keyword">catch</span> (<span class="keyword">const</span> MyException& e) {
+            cerr << <span class="string">"Inner catch: "</span> << e.<span class="function">what</span>() << endl;
+            <span class="comment">// Re-throw the exception</span>
+            <span class="keyword">throw</span>;
+        }
+    }
+    <span class="keyword">catch</span> (<span class="keyword">const</span> MyException& e) {
+        cerr << <span class="string">"Outer catch: "</span> << e.<span class="function">what</span>() << endl;
+    }
+    
+    cout << <span class="string">"\nProgram continues after exception handling."</span> << endl;
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Exception handling is crucial for building robust applications. It's used in database systems to handle connection failures, in file systems to handle missing files or permission issues, in network applications to handle connectivity problems, and in any application where runtime errors need to be handled gracefully without crashing the program.</p>
+                </div>
+            </section>
+            
+            <!-- File Handling Section -->
+            <section id="files" class="topic-content">
+                <h3>File Handling in C++</h3>
+                <p>C++ provides the fstream library for handling files. This library provides three classes: ofstream (output file stream), ifstream (input file stream), and fstream (file stream for both input and output).</p>
+                
+                <h4>File Operations:</h4>
+                <ul>
+                    <li>Opening a file</li>
+                    <li>Reading from a file</li>
+                    <li>Writing to a file</li>
+                    <li>Closing a file</li>
+                    <li>File positioning</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// File handling example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;fstream></span>
+<span class="include">#include</span> <span class="string">&lt;string></span>
+<span class="include">#include</span> <span class="string">&lt;vector></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Function to write data to a file</span>
+<span class="keyword">void</span> <span class="function">writeToFile</span>(<span class="keyword">const</span> <span class="keyword">string</span>& filename, <span class="keyword">const</span> vector<<span class="keyword">string</span>>& lines) {
+    ofstream outFile;
+    
+    <span class="comment">// Open file for writing (truncate if exists)</span>
+    outFile.<span class="function">open</span>(filename);
+    
+    <span class="keyword">if</span> (!outFile) {
+        cerr << <span class="string">"Error opening file for writing: "</span> << filename << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Write lines to file</span>
+    <span class="keyword">for</span> (<span class="keyword">const</span> <span class="keyword">string</span>& line : lines) {
+        outFile << line << endl;
+    }
+    
+    outFile.<span class="function">close</span>();
+    cout << <span class="string">"Data written to file successfully."</span> << endl;
+}
+
+<span class="comment">// Function to read data from a file</span>
+<span class="keyword">void</span> <span class="function">readFromFile</span>(<span class="keyword">const</span> <span class="keyword">string</span>& filename) {
+    ifstream inFile;
+    
+    <span class="comment">// Open file for reading</span>
+    inFile.<span class="function">open</span>(filename);
+    
+    <span class="keyword">if</span> (!inFile) {
+        cerr << <span class="string">"Error opening file for reading: "</span> << filename << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="keyword">string</span> line;
+    cout << <span class="string">"File contents:"</span> << endl;
+    
+    <span class="comment">// Read file line by line</span>
+    <span class="keyword">while</span> (<span class="function">getline</span>(inFile, line)) {
+        cout << line << endl;
+    }
+    
+    inFile.<span class="function">close</span>();
+}
+
+<span class="comment">// Function to append data to a file</span>
+<span class="keyword">void</span> <span class="function">appendToFile</span>(<span class="keyword">const</span> <span class="keyword">string</span>& filename, <span class="keyword">const</span> vector<<span class="keyword">string</span>>& lines) {
+    ofstream outFile;
+    
+    <span class="comment">// Open file for appending</span>
+    outFile.<span class="function">open</span>(filename, ios::app);
+    
+    <span class="keyword">if</span> (!outFile) {
+        cerr << <span class="string">"Error opening file for appending: "</span> << filename << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Append lines to file</span>
+    <span class="keyword">for</span> (<span class="keyword">const</span> <span class="keyword">string</span>& line : lines) {
+        outFile << line << endl;
+    }
+    
+    outFile.<span class="function">close</span>();
+    cout << <span class="string">"Data appended to file successfully."</span> << endl;
+}
+
+<span class="comment">// Function to demonstrate binary file operations</span>
+<span class="keyword">void</span> <span class="function">binaryFileOperations</span>() {
+    <span class="comment">// Write binary data</span>
+    ofstream outFile(<span class="string">"data.bin"</span>, ios::binary);
+    
+    <span class="keyword">if</span> (!outFile) {
+        cerr << <span class="string">"Error opening binary file for writing."</span> << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="keyword">int</span> numbers[] = {10, 20, 30, 40, 50};
+    outFile.<span class="function">write</span>(<span class="keyword">reinterpret_cast</span><<span class="keyword">char</span>*>(numbers), <span class="function">sizeof</span>(numbers));
+    outFile.<span class="function">close</span>();
+    
+    <span class="comment">// Read binary data</span>
+    ifstream inFile(<span class="string">"data.bin"</span>, ios::binary);
+    
+    <span class="keyword">if</span> (!inFile) {
+        cerr << <span class="string">"Error opening binary file for reading."</span> << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="keyword">int</span> readNumbers[5];
+    inFile.<span class="function">read</span>(<span class="keyword">reinterpret_cast</span><<span class="keyword">char</span>*>(readNumbers), <span class="function">sizeof</span>(readNumbers));
+    inFile.<span class="function">close</span>();
+    
+    cout << <span class="string">"Binary data read: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> num : readNumbers) {
+        cout << num << <span class="string">" "</span>;
+    }
+    cout << endl;
+}
+
+<span class="comment">// Function to demonstrate file positioning</span>
+<span class="keyword">void</span> <span class="function">filePositioning</span>() {
+    fstream file(<span class="string">"position.txt"</span>, ios::in | ios::out | ios::trunc);
+    
+    <span class="keyword">if</span> (!file) {
+        cerr << <span class="string">"Error opening file for positioning."</span> << endl;
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Write some data</span>
+    file << <span class="string">"1234567890"</span> << endl;
+    file << <span class="string">"ABCDEFGHIJ"</span> << endl;
+    file << <span class="string">"KLMNOPQRST"</span> << endl;
+    
+    <span class="comment">// Go to beginning of file</span>
+    file.<span class="function">seekg</span>(0, ios::beg);
+    
+    <span class="comment">// Read first line</span>
+    <span class="keyword">string</span> line;
+    <span class="function">getline</span>(file, line);
+    cout << <span class="string">"First line: "</span> << line << endl;
+    
+    <span class="comment">// Move to position 5 in the file</span>
+    file.<span class="function">seekg</span>(5, ios::beg);
+    <span class="keyword">char</span> ch;
+    file.<span class="function">get</span>(ch);
+    cout << <span class="string">"Character at position 5: "</span> << ch << endl;
+    
+    <span class="comment">// Move to end of file</span>
+    file.<span class="function">seekg</span>(0, ios::end);
+    streampos endPos = file.<span class="function">tellg</span>();
+    cout << <span class="string">"File size: "</span> << endPos << <span class="string">" bytes"</span> << endl;
+    
+    file.<span class="function">close</span>();
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="keyword">string</span> filename = <span class="string">"example.txt"</span>;
+    
+    <span class="comment">// Write to file</span>
+    vector<<span class="keyword">string</span>> lines = {
+        <span class="string">"Hello, File Handling in C++!"</span>,
+        <span class="string">"This is the second line."</span>,
+        <span class="string">"And this is the third line."</span>
+    };
+    
+    <span class="function">writeToFile</span>(filename, lines);
+    
+    <span class="comment">// Read from file</span>
+    <span class="function">readFromFile</span>(filename);
+    
+    <span class="comment">// Append to file</span>
+    vector<<span class="keyword">string</span>> newLines = {
+        <span class="string">"This line was appended."</span>,
+        <span class="string">"Another appended line."</span>
+    };
+    
+    <span class="function">appendToFile</span>(filename, newLines);
+    
+    <span class="comment">// Read again to show appended content</span>
+    <span class="function">readFromFile</span>(filename);
+    
+    <span class="comment">// Binary file operations</span>
+    cout << <span class="string">"\n=== Binary File Operations ==="</span> << endl;
+    <span class="function">binaryFileOperations</span>();
+    
+    <span class="comment">// File positioning</span>
+    cout << <span class="string">"\n=== File Positioning ==="</span> << endl;
+    <span class="function">filePositioning</span>();
+    
+    <span class="comment">// Error handling with files</span>
+    cout << <span class="string">"\n=== Error Handling ==="</span> << endl;
+    ifstream nonExistentFile(<span class="string">"nonexistent.txt"</span>);
+    
+    <span class="keyword">if</span> (!nonExistentFile) {
+        cerr << <span class="string">"Error: Could not open nonexistent.txt"</span> << endl;
+    }
+    
+    <span class="comment">// Check file state flags</span>
+    ifstream testFile(<span class="string">"example.txt"</span>);
+    
+    <span class="keyword">if</span> (testFile.<span class="function">good</span>()) {
+        cout << <span class="string">"File is in good state"</span> << endl;
+    }
+    
+    <span class="keyword">if</span> (testFile.<span class="function">is_open</span>()) {
+        cout << <span class="string">"File is open"</span> << endl;
+        testFile.<span class="function">close</span>();
+    }
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>File handling is essential for applications that need to persist data, such as:</p>
+                    <ol>
+                        <li>Database systems for storing records</li>
+                        <li>Text editors for saving and loading documents</li>
+                        <li>Configuration files for storing application settings</li>
+                        <li>Game development for saving game progress</li>
+                        <li>Data logging applications for recording sensor data</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <!-- Advanced Topics Section -->
+            <section id="advanced" class="topic-content">
+                <h3>Advanced C++ Topics</h3>
+                <p>C++ offers several advanced features that provide more control and efficiency for complex programming tasks.</p>
+                
+                <h4>Advanced Topics:</h4>
+                <ul>
+                    <li>Smart Pointers</li>
+                    <li>Lambda Expressions</li>
+                    <li>Move Semantics</li>
+                    <li>Multithreading</li>
+                    <li>Type Inference (auto and decltype)</li>
+                    <li>Range-based for loops</li>
+                </ul>
+                
+                <div class="code-example">
+                    <pre><span class="comment">// Advanced topics example</span>
+<span class="include">#include</span> <span class="string">&lt;iostream></span>
+<span class="include">#include</span> <span class="string">&lt;memory></span>
+<span class="include">#include</span> <span class="string">&lt;thread></span>
+<span class="include">#include</span> <span class="string">&lt;vector></span>
+<span class="include">#include</span> <span class="string">&lt;algorithm></span>
+<span class="include">#include</span> <span class="string">&lt;functional></span>
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="comment">// Smart pointers example</span>
+<span class="keyword">void</span> <span class="function">smartPointers</span>() {
+    cout << <span class="string">"=== Smart Pointers ==="</span> << endl;
+    
+    <span class="comment">// Unique pointer (unique ownership)</span>
+    unique_ptr<<span class="keyword">int</span>> uniquePtr = make_unique<<span class="keyword">int</span>>(42);
+    cout << <span class="string">"Unique pointer value: "</span> << *uniquePtr << endl;
+    
+    <span class="comment">// Shared pointer (shared ownership)</span>
+    shared_ptr<<span class="keyword">int</span>> sharedPtr1 = make_shared<<span class="keyword">int</span>>(100);
+    shared_ptr<<span class="keyword">int</span>> sharedPtr2 = sharedPtr1;
+    
+    cout << <span class="string">"Shared pointer 1 value: "</span> << *sharedPtr1 << endl;
+    cout << <span class="string">"Shared pointer 2 value: "</span> << *sharedPtr2 << endl;
+    cout << <span class="string">"Use count: "</span> << sharedPtr1.<span class="function">use_count</span>() << endl;
+    
+    <span class="comment">// Weak pointer (no ownership, avoids circular references)</span>
+    weak_ptr<<span class="keyword">int</span>> weakPtr = sharedPtr1;
+    cout << <span class="string">"Weak pointer use count: "</span> << weakPtr.<span class="function">use_count</span>() << endl;
+    
+    <span class="keyword">if</span> (!weakPtr.<span class="function">expired</span>()) {
+        shared_ptr<<span class="keyword">int</span>> sharedPtr3 = weakPtr.<span class="function">lock</span>();
+        cout << <span class="string">"Value from weak pointer: "</span> << *sharedPtr3 << endl;
+    }
+}
+
+<span class="comment">// Lambda expressions example</span>
+<span class="keyword">void</span> <span class="function">lambdaExpressions</span>() {
+    cout << <span class="string">"\n=== Lambda Expressions ==="</span> << endl;
+    
+    <span class="comment">// Simple lambda</span>
+    <span class="keyword">auto</span> greet = []() {
+        cout << <span class="string">"Hello, Lambda!"</span> << endl;
+    };
+    
+    <span class="function">greet</span>();
+    
+    <span class="comment">// Lambda with parameters</span>
+    <span class="keyword">auto</span> add = [](<span class="keyword">int</span> a, <span class="keyword">int</span> b) {
+        <span class="keyword">return</span> a + b;
+    };
+    
+    cout << <span class="string">"5 + 3 = "</span> << <span class="function">add</span>(5, 3) << endl;
+    
+    <span class="comment">// Lambda with capture clause</span>
+    <span class="keyword">int</span> multiplier = 3;
+    <span class="keyword">auto</span> times = [multiplier](<span class="keyword">int</span> x) {
+        <span class="keyword">return</span> x * multiplier;
+    };
+    
+    cout << <span class="string">"5 * 3 = "</span> << <span class="function">times</span>(5) << endl;
+    
+    <span class="comment">// Using lambda with STL algorithms</span>
+    vector<<span class="keyword">int</span>> numbers = {5, 2, 8, 1, 9, 3, 6, 4, 7};
+    
+    cout << <span class="string">"Numbers greater than 5: "</span>;
+    <span class="function">for_each</span>(numbers.<span class="function">begin</span>(), numbers.<span class="function">end</span>(), [](<span class="keyword">int</span> n) {
+        <span class="keyword">if</span> (n > 5) {
+            cout << n << <span class="string">" "</span>;
+        }
+    });
+    cout << endl;
+    
+    <span class="comment">// Count even numbers</span>
+    <span class="keyword">int</span> evenCount = <span class="function">count_if</span>(numbers.<span class="function">begin</span>(), numbers.<span class="function">end</span>(), [](<span class="keyword">int</span> n) {
+        <span class="keyword">return</span> n % 2 == 0;
+    });
+    
+    cout << <span class="string">"Count of even numbers: "</span> << evenCount << endl;
+}
+
+<span class="comment">// Move semantics example</span>
+<span class="keyword">void</span> <span class="function">moveSemantics</span>() {
+    cout << <span class="string">"\n=== Move Semantics ==="</span> << endl;
+    
+    <span class="comment">// Create a vector with some data</span>
+    vector<<span class="keyword">string</span>> source = {<span class="string">"Hello"</span>, <span class="string">"World"</span>, <span class="string">"Move"</span>, <span class="string">"Semantics"</span>};
+    cout << <span class="string">"Source size: "</span> << source.<span class="function">size</span>() << endl;
+    
+    <span class="comment">// Move the data to a new vector</span>
+    vector<<span class="keyword">string</span>> destination = <span class="function">move</span>(source);
+    
+    cout << <span class="string">"After move:"</span> << endl;
+    cout << <span class="string">"Source size: "</span> << source.<span class="function">size</span>() << endl;
+    cout << <span class="string">"Destination size: "</span> << destination.<span class="function">size</span>() << endl;
+    cout << <span class="string">"Destination contents: "</span>;
+    
+    <span class="keyword">for</span> (<span class="keyword">const</span> <span class="keyword">string</span>& s : destination) {
+        cout << s << <span class="string">" "</span>;
+    }
+    cout << endl;
+}
+
+<span class="comment">// Multithreading example</span>
+<span class="keyword">void</span> <span class="function">multithreading</span>() {
+    cout << <span class="string">"\n=== Multithreading ==="</span> << endl;
+    
+    <span class="comment">// Function to be executed in a thread</span>
+    <span class="keyword">auto</span> threadFunction = [](<span class="keyword">int</span> id, <span class="keyword">int</span> count) {
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < count; i++) {
+            cout << <span class="string">"Thread "</span> << id << <span class="string">": "</span> << i << endl;
+            this_thread::<span class="function">sleep_for</span>(chrono::<span class="function">milliseconds</span>(100));
+        }
+    };
+    
+    <span class="comment">// Create threads</span>
+    thread t1(threadFunction, 1, 5);
+    thread t2(threadFunction, 2, 5);
+    
+    <span class="comment">// Wait for threads to finish</span>
+    t1.<span class="function">join</span>();
+    t2.<span class="function">join</span>();
+    
+    cout << <span class="string">"Threads finished execution."</span> << endl;
+}
+
+<span class="comment">// Type inference and range-based for loops</span>
+<span class="keyword">void</span> <span class="function">modernCppFeatures</span>() {
+    cout << <span class="string">"\n=== Modern C++ Features ==="</span> << endl;
+    
+    <span class="comment">// Type inference with auto</span>
+    <span class="keyword">auto</span> number = 42; <span class="comment">// int</span>
+    <span class="keyword">auto</span> name = <span class="string">"John"</span>; <span class="comment">// const char*</span>
+    <span class="keyword">auto</span> price = 19.99; <span class="comment">// double</span>
+    
+    cout << <span class="string">"Number: "</span> << number << endl;
+    cout << <span class="string">"Name: "</span> << name << endl;
+    cout << <span class="string">"Price: "</span> << price << endl;
+    
+    <span class="comment">// Range-based for loop</span>
+    vector<<span class="keyword">int</span>> numbers = {1, 2, 3, 4, 5};
+    
+    cout << <span class="string">"Numbers: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">auto</span> n : numbers) {
+        cout << n << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// With reference to modify values</span>
+    cout << <span class="string">"Squared numbers: "</span>;
+    <span class="keyword">for</span> (<span class="keyword">auto</span>& n : numbers) {
+        n = n * n;
+        cout << n << <span class="string">" "</span>;
+    }
+    cout << endl;
+    
+    <span class="comment">// decltype for type deduction</span>
+    <span class="keyword">decltype</span>(numbers) anotherVector = {10, 20, 30};
+    cout << <span class="string">"Another vector: "</span>;
+    
+    <span class="keyword">for</span> (<span class="keyword">auto</span> n : anotherVector) {
+        cout << n << <span class="string">" "</span>;
+    }
+    cout << endl;
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="function">smartPointers</span>();
+    <span class="function">lambdaExpressions</span>();
+    <span class="function">moveSemantics</span>();
+    <span class="function">multithreading</span>();
+    <span class="function">modernCppFeatures</span>();
+    
+    <span class="keyword">return</span> 0;
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <h4>Real-world Application:</h4>
+                    <p>Advanced C++ features are used in:</p>
+                    <ol>
+                        <li>High-performance applications (move semantics, smart pointers)</li>
+                        <li>Concurrent programming (multithreading)</li>
+                        <li>Functional programming patterns (lambda expressions)</li>
+                        <li>Generic programming (type inference)</li>
+                        <li>Modern codebases that require memory safety and performance</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <footer>
+                <p>© 2023 Complete C++ Programming Course | By Ramgopal Prajapati | DeviX Solutions</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Simple syntax highlighting
+        function highlightCode() {
+            const codeElements = document.querySelectorAll('.code-example pre');
+            codeElements.forEach(element => {
+                let code = element.innerHTML;
+                
+                // Highlight keywords
+                code = code.replace(/\b(int|float|double|char|void|short|long|signed|unsigned|struct|union|enum|typedef|static|extern|auto|register|const|volatile|if|else|switch|case|default|for|while|do|break|continue|return|goto|sizeof|include|define|undef|ifdef|ifndef|endif|elif|else|error|pragma|asm|class|public|private|protected|virtual|override|final|template|typename|namespace|using|new|delete|this|friend|inline|explicit|mutable|constexpr|noexcept|nullptr|decltype|auto|static_cast|dynamic_cast|const_cast|reinterpret_cast|typeid|operator|try|catch|throw|and|or|not|bitand|bitor|xor|compl|and_eq|or_eq|xor_eq|not_eq)\b/g, '<span class="keyword">$1</span>');
+                
+                // Highlight functions
+                code = code.replace(/\b(cout|cin|endl|main|printf|scanf|fopen|fclose|fgets|fprintf|fscanf|fread|fwrite|malloc|calloc|realloc|free|strlen|strcpy|strcat|strcmp|strstr|va_start|va_arg|va_end|va_list|vector|list|map|set|string|unique_ptr|shared_ptr|weak_ptr|make_unique|make_shared|thread|this_thread|chrono)\b/g, '<span class="function">$1</span>');
+                
+                // Highlight classes
+                code = code.replace(/\b(std|ios|ofstream|ifstream|fstream|exception|runtime_error|out_of_range|logic_error|domain_error|invalid_argument|length_error|range_error|overflow_error|underflow_error)\b/g, '<span class="class">$1</span>');
+                
+                // Highlight comments
+                code = code.replace(/\/\/.*/g, '<span class="comment">$&</span>');
+                
+                // Highlight includes
+                code = code.replace(/#include\s*&lt;.*&gt;/g, '<span class="include">$&</span>');
+                
+                // Highlight strings
+                code = code.replace(/".*?"/g, '<span class="string">$&</span>');
+                
+                element.innerHTML = code;
+            });
+        }
+        
+        // Initialize when page loads
+        window.onload = function() {
+            highlightCode();
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.topics-list a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active class
+                    document.querySelectorAll('.topics-list a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Update URL
+                    window.location.hash = targetId;
+                });
+            });
+            
+            // Set initial active link based on URL hash
+            if (window.location.hash) {
+                const activeLink = document.querySelector(`.topics-list a[href="${window.location.hash}"]`);
+                if (activeLink) {
+                    document.querySelectorAll('.topics-list a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    activeLink.classList.add('active');
+                }
+            }
+        };
+    </script>
+</body>
+</html>
